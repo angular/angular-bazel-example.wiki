@@ -186,6 +186,8 @@ local_repository(
 
 Finally, be sure you added the `--strategy` settings above to your bazelrc file to make the TypeScript compiler run faster.
 
+> If you want to run `bazel` commands from the `package.json` scripts, you must take care not to lock the Bazel server in the initial `bazel run @yarn...` command. Otherwise the script will hang trying to run Bazel again underneath Bazel -- it is not re-entrant. See https://github.com/angular/tsickle/commit/d5ab3942c99ed991fa51fc4b21f9e4627afefeb8 for a workaround using the `--script_path` argument to `bazel run`.
+
 #### Usage
 
 `ts_library` compiles one package of TypeScript code. Each library is compiled independently, using the `.d.ts` declaration files from the dependencies. That means a package is only re-built when an API it depends on is changed.
