@@ -106,10 +106,11 @@ build --strategy=TypeScriptCompile=worker --strategy=AngularTemplateCompile=work
 # Workaround rules_sass still using old 'set' constructor
 # This is an error in bazel >= 0.6 unless this flag is set
 build --incompatible_disallow_set_constructor=false
-```
 
 # Enable debugging tests with --config=debug
 test:debug --test_arg=--node_options=--inspect-brk --test_output=streamed --test_strategy=exclusive --test_timeout=9999 --nocache_test_results
+```
+
 ### Querying the build graph
 
 Using the graphviz optional dependency, you'll have a program `dot` which you can use with bazel query:
