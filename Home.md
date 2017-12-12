@@ -70,7 +70,9 @@ Here is a template `tools/bazel.rc` file to get you started:
 build --symlink_prefix=/
 
 # Another good choice is to create a dist/ directory. Then you can use
+#
 # build --symlink_prefix=dist/
+#
 # to get folders like dist/bin
 # But be aware, this will still create a bazel-out symlink in your project directory.
 # You may still need to exclude that, eg. from the editor's search path.
@@ -101,11 +103,6 @@ test --experimental_ui
 # Make TypeScript and Angular compilation fast, by keeping a few copies of the compiler
 # running as daemons, and cache SourceFile AST's to reduce parse time.
 build --strategy=TypeScriptCompile=worker --strategy=AngularTemplateCompile=worker
-
-# IGNORE UNLESS YOU USE bazelbuild/rules_sass
-# Workaround rules_sass still using old 'set' constructor
-# This is an error in bazel >= 0.6 unless this flag is set
-build --incompatible_disallow_set_constructor=false
 
 # Enable debugging tests with --config=debug
 test:debug --test_arg=--node_options=--inspect-brk --test_output=streamed --test_strategy=exclusive --test_timeout=9999 --nocache_test_results
