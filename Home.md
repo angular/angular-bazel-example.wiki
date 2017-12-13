@@ -169,26 +169,23 @@ TypeScript is a popular typed language that is a superset of the JavaScript you 
 
 #### Setup
 
-To set up the TypeScript rules, first install the npm dependency with your package manager, eg.
-
-```sh
-$ bazel run @yarn//:yarn -- add --dev @bazel/typescript
-```
-
-> The `--` double-hyphen separates arguments intended for Bazel from those intended for the program being run.
-
-And also install the Bazel dependency in `WORKSPACE`:
+To set up the TypeScript rules, add them to your `WORKSPACE` file:
 
 ```python
-local_repository(
-    name="build_bazel_rules_typescript",
-    path="node_modules/@bazel/typescript"
+git_repository(
+    name = "build_bazel_rules_typescript",
+    remote = "https://github.com/bazelbuild/rules_typescript.git",
+    tag = "0.6.1",
 )
+
+load("@build_bazel_rules_typescript//:defs.bzl", "ts_repositories")
+
+ts_repositories()
 ```
 
 Finally, be sure you added the `--strategy` settings above to your bazelrc file to make the TypeScript compiler run faster.
 
-#### Usage
+#### Compiling TypeScript
 
 `ts_library` compiles one package of TypeScript code. Each library is compiled independently, using the `.d.ts` declaration files from the dependencies. That means a package is only re-built when an API it depends on is changed.
 
@@ -210,6 +207,22 @@ Note that Bazel controls parts of the tsconfig, namely those related to locating
 If you find this rule is running slowly, consider breaking it into multiple rules, then declare the dependencies between them (you may have to do some refactoring to find a non-cyclical partitioning of the code, otherwise Bazel errors)
 
 [rules_typescript]: https://github.com/bazelbuild/rules_typescript
+
+#### Running a development server
+
+The `ts_devserver` rule brings up a development server from your application sources. It's intended to be used with `bazel run` (or `ibazel run` in watch mode).
+
+Attributes:
+
+- `deps` are your application sources, typically `ts_library` or `ng_module` targets
+- `scripts` are other sources which are not dependencies of your `deps`, but which should be included in the bundled JavaScript
+- `serving_path` is what URL the server exposes for the bundled JavaScript. This is optional; if not specified the bundle is served at `/_/ts_scripts.js`
+- `static_files` are other files, such as images or HTML, which should be served. Note that the devserver only serves files from the package where the `ts_devserver` rule is declared.
+- `entry_module` is the AMD module name of the application entry point. It should start with your workspace name, eg. `my_workspace/path/to/main` for an input `path/to/main.js`
+
+Notes:
+- In development mode, the `ts_library` rule produces JavaScript in a UMD format, with named AMD modules inside. This allows us to bundle them with a simple `cat` command, which is fast and simple.
+- The `ts_devserver` relies on `ibazel` to expose a livereload server. It will inject a livereload script into the page so you don't need to reload when the app is re-built.
 
 ### Angular rules
 
@@ -289,7 +302,6 @@ If you build the code using the rules above, you'll have `.d.ts` and `.js` files
 
 Soon we'll have 
 
-- a devserver rule that brings up an HTTP server that serves a whole app, including bundled .js file(s)
 - a karma rule that runs unit tests
 - a protractor rule that runs end-to-end tests against real running server(s)
 - a production bundling/optimizing rule that generates a distribution of the app (or library)
