@@ -12,21 +12,25 @@ To set up the TypeScript rules, add them to your `WORKSPACE` file:
 git_repository(
     name = "build_bazel_rules_typescript",
     remote = "https://github.com/bazelbuild/rules_typescript.git",
-    tag = "0.6.1",
+    tag = "0.7.1",
 )
 
-load("@build_bazel_rules_typescript//:defs.bzl", "ts_repositories")
+load("@build_bazel_rules_typescript//:setup.bzl", "ts_setup_workspace")
 
-ts_repositories()
+ts_setup_workspace(default_tsconfig = "//:tsconfig.json")
 ```
 
-Finally, be sure you added the `--strategy` settings above to your bazelrc file to make the TypeScript compiler run faster.
+An important thing to note here is that we pick the same `tsconfig.json` file used by the editor as the default for our TypeScript compilations. This ensures the same options (eg. `--strictNullChecks`) are applied by Bazel as those shown while you code. The settings can be overridden in each library with the `tsconfig` attribute.
+
+Finally, be sure you added the `--strategy` settings from the [Getting Started](Getting-Started) to your `bazel.rc` file to make the TypeScript compiler run faster.
 
 # Usage
 
 ## Compiling TypeScript
 
 `ts_library` compiles one package of TypeScript code. Each library is compiled independently, using the `.d.ts` declaration files from the dependencies. That means a package is only re-built when an API it depends on is changed.
+
+You can try the `ts_library` rule by running `bazel build src` in this example repo.
 
 Attributes:
 
@@ -49,7 +53,9 @@ If you find this rule is running slowly, consider breaking it into multiple rule
 
 ## Running a development server
 
-The `ts_devserver` rule brings up a development server from your application sources. It's intended to be used with `bazel run` (or `ibazel run` in watch mode).
+The `ts_devserver` rule brings up a development server from your application sources. It's intended to be used with `ibazel run`, so that the devserver picks up your code changes immediately. It will inject a livereload script into the browser, so the page will automatically refresh with your changes after each build completes.
+
+You can try the devserver by running `ibazel run src:devserver` in this example repo.
 
 Attributes:
 
@@ -62,3 +68,19 @@ Attributes:
 Notes:
 - In development mode, the `ts_library` rule produces JavaScript in a UMD format, with named AMD modules inside. This allows us to bundle them with a simple `cat` command, which is fast and simple.
 - The `ts_devserver` relies on `ibazel` to expose a livereload server. It will inject a livereload script into the page so you don't need to reload when the app is re-built.
+
+## Unit Testing
+
+The `ts_web_test` rule runs the Karma test runner, configured to pick up your changes.
+
+Like the devserver, interactive debugging of a test target is best with `ibazel run`, so that Karma and the browser stay running and pick up the code changes in the background.
+
+If you run a `ts_web_test` target with `bazel test`, it will use a headless Chrome and exit after one run. This is convenient for matching lots of tests with a target pattern like `bazel test //...`, or on the CI.
+
+You can try out `ts_web_test` by running `ibazel run src/hello-world:test` or `bazel test src/hello-world:test`
+
+For speed, we bundle your code and other dependencies into a single JS file that's fetched to the browser where Karma's runner executes.
+
+Attributes:
+- `deps` are the libraries to test, typically one or more `ts_library` targets with `testonly=1`
+- `bootstrap` is a list of files which must be loaded before the JS bundle
