@@ -6,7 +6,7 @@ ABC is all about scalability, so we want a formatting setup that works when our 
 
 If we upgrade the formatter or change the formatting options, we don't want to re-format the whole repository, as that would cause nasty rebasing of pending Pull Requests and pollute the source control history. At the same time, we want the CI to be able to check that developers actually ran the formatter.
 
-To accomplish these things, we need the formatter to work together with the version control system, so that only modified regions need to be re-formatted. For this reason, we recommend using clang-format rather than [Prettier](https://prettier.io/). (Also, clang-format has more features, such as alphabetically sorting imports)
+To accomplish these things, we need the formatter to work together with the version control system, so that only modified regions need to be re-formatted. For this reason, we recommend using clang-format like in this example repo, rather than [Prettier](https://prettier.io/). (Also, clang-format has more features, such as alphabetically sorting imports)
 
 Follow the instructions at https://github.com/angular/clang-format#checking-formatting to set up automated formatting for modified code regions.
 
