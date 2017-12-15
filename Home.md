@@ -46,7 +46,7 @@ $ bazel query --output=graph ... | dot -Tpng > graph.png
 
 See https://docs.bazel.build/versions/master/query-how-to.html for more details on `bazel query`.
 
-## Bazel Rules for Frontend development
+# Bazel Rules for Frontend development
 
 "Rules" are like plugins for Bazel. Many rule sets are available. This guide documents the ones maintained by the Angular team at Google.
 
@@ -54,20 +54,16 @@ Rules are used in `BUILD.bazel` files, which are markers for the packages in you
 
 In the `BUILD.bazel` file, each rule must first be imported, using the `load` statement. Then the rule is called with some attributes, and the result of calling the rule is that you've declared to Bazel how it can derive some outputs given some inputs and dependencies. Then later, when you run a `bazel` command line, Bazel will load all the rules you've declared to determine an absolute ordering of what needs to be run. Note that only the rules needed to produce the requested output will actually be executed.
 
-### Coming soon
+The rules are split into three layers, since you can use JavaScript without TypeScript and TypeScript without Angular.
 
-If you build the code using the rules above, you'll have `.d.ts` and `.js` files, but don't know how to use them.
+- [JavaScript Rules](JavaScript-Rules)
+- [TypeScript Rules](TypeScript-Rules)
+- [Angular Rules](Angular-Rules)
 
-Soon we'll have 
-
-- a karma rule that runs unit tests
-- a protractor rule that runs end-to-end tests against real running server(s)
-- a production bundling/optimizing rule that generates a distribution of the app (or library)
-
-### End-to-end example
+## End-to-end example
 
 The repository https://github.com/alexeagle/angular-bazel-example contains the canonical example maintained by the Angular team at Google.
 
 The `master` branch reflects what parts we suggest trying today. Everything in that branch is supported for registered early adopters of ABC, and is roughly "Beta" quality software (still subject to design changes, and not well documented).
 
-Other branches of this repository demonstrate work-in-progress, such as a devserver, karma testing, and production bundling. These bits are experimental and not supported for use by *anyone*. During 2017Q4 we expect that these will mature to "beta" status, at which time usage will be demonstrated on the `master` branch.
+Other branches of this repository demonstrate work-in-progress. These bits are experimental and not supported for use by *anyone*. These experiments may mature to "beta" status, at which time usage will be demonstrated on the `master` branch.
