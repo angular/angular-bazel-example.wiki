@@ -36,7 +36,16 @@ We recommend adding a `tools/bazel.rc` file in your workspace root, which will b
 
 [bazelrc]: https://docs.bazel.build/versions/master/bazel-user-manual.html#bazelrc
 
-Here is a template `tools/bazel.rc` file to get you started:
+In your personal `.bazelrc` we recommend using these flags:
+
+```bash
+# Globally cache downloaded artifacts.
+build --experimental_repository_cache=/Users/[me]/.bazel_cache/
+test --experimental_repository_cache=/Users/[me]/.bazel_cache/
+run --experimental_repository_cache=/Users/[me]/.bazel_cache/
+```
+
+And to share with your team, here is a template `tools/bazel.rc` file to get you started:
 
 ```bash
 ###############################
