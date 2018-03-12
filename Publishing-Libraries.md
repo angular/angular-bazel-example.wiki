@@ -1,4 +1,4 @@
-> WIP: these instructions are incomplete
+> WIP: these instructions are incomplete; they are part of the Angular v6 release which is scheduled for early April 2018
 
 These instructions assume you have some Angular library code, and want to opt-in to the Bazel-based build tooling.
 
@@ -10,6 +10,8 @@ The canonical example for building an Angular library with Bazel is
 https://github.com/juristr/ngx-tabs-libdemo/tree/bazel
 
 ## Getting started
+
+See the main [Getting Started](Getting-Started) page for background on using Bazel to build Angular apps.
 
 1. Install the current version of Bazel on your machine: https://docs.bazel.build/versions/master/install.html
 1. Copy the `/WORKSPACE` file from the example to your project root, editing the `workspace(name = ...)` at the top.
