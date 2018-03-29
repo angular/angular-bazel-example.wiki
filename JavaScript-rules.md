@@ -2,6 +2,8 @@ The JavaScript rules add the NodeJS runtime both for executing tools in the Baze
 
 _Source location:_ [rules_nodejs]
 
+_API Documentation: https://bazelbuild.github.io/rules_nodejs
+
 _Issues:_ https://github.com/bazelbuild/rules_nodejs/issues
 
 # Setup
@@ -34,9 +36,3 @@ nodejs_binary(
 $ bazel run :hello_world
 Hello, world!
 ```
-
-`jasmine_node_test` runs some JavaScript spec files through the Jasmine test framework. This is used with the `bazel test` command.
-
-Details about these rules can be found in the README of the [rules_nodejs] repository.
-
-[rules_nodejs]: https://github.com/bazelbuild/rules_nodejs
