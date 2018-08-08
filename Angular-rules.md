@@ -1,6 +1,7 @@
 The Angular rules run the Angular compiler (`ngc`) on individual packages. 
 
 _Source location:_ Angular [bazel package].
+_API Documentation: https://angular.github.io/bazel-builds/
 
 _Issues:_ https://github.com/angular/angular/issues where we'll add a `comp: bazel` label.
 
