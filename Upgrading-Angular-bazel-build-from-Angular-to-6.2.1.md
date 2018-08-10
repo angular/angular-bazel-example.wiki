@@ -2,7 +2,7 @@ Building Angular with Bazel was broken at version 6.0.5 due to a change in the `
 
 ## Building Angular from source
 
-The build configuration for building and Angular project with Bazel has changed as of 6.2.1. Angular is now built from source with Bazel. This is a temporary solution that is required with the current generation Angular compiler and in the future it should be possible to use the Angular npm distribution with Bazel once Ivy is released (https://github.com/angular/angular/issues/21706).
+The build configuration for building and Angular project with Bazel has changed as of 6.2.1. Angular is now built from source with Bazel. This is a temporary solution that is required with the current generation Angular compiler and in the future it should be possible to use the Angular npm distribution with Bazel once Ivy is released.
 
 ## Upgrading
 
@@ -34,7 +34,22 @@ local_repository(
 )
 ```
 
-This lets Bazel know where to find the typescript rules from your node_modules. You should also add `"@build_bazel_rules_typescript//:node_modules"` to the `srcs` array of the `//:node_modules` filegroup definition in your root `BUILD.bazel` file. This will ensure that if your project has conflicting npm dependencies with `@bazel/typescript` such as the `protobufjs` dependency, Bazel will be able to resolve the `@bazel/typescript` dependencies correctly.
+This lets Bazel know where to find the typescript rules from your node_modules.
+
+You should also add `"@build_bazel_rules_typescript//:node_modules"` to the `srcs` array of the `//:node_modules` filegroup definition in your root `BUILD.bazel` file:
+
+```
+filegroup(
+    name = "node_modules",
+    srcs = [ ... ] + ["@build_bazel_rules_typescript//:node_modules"],
+    # "@build_bazel_rules_typescript//:node_modules" is incluced
+    # in `//:node_modules` so that npm dependencies that are hoisted to
+    # node_modules/@bazel/typescript/node_modules because of conflicting
+    # versions can be resolved correctly
+)
+```
+
+This will ensure that if your project has conflicting npm dependencies with `@bazel/typescript` such as the `protobufjs` dependency, Bazel will be able to resolve the `@bazel/typescript` dependencies correctly.
 
 build_bazel_rules_typescript 0.16.0 now has a default value tsconfig for ts_library and ng_module. The default value is `//:tsconfig.json`. If your tsconfig file is there then you don't need to change anything except ensure that you add it to `exports_files([tsconfig.json])` in your root `BUILD.bazel` file. If the tsconfig file is in another folder you can add an alias to your root `BUILD.bazel` file as is done in angular-bazel-example:
 
