@@ -2,7 +2,7 @@ Building Angular with Bazel was broken at version 6.0.5 due to a change in the `
 
 ## Building Angular from source
 
-The build configuration for building and Angular project with Bazel has changed as of 6.2.1. Angular is now built from source with bazel. This is a temporary solution that is required with the current generation Angular compiler and in the future it should be possible to use the Angular npm distribution with Bazel once Ivy is released.
+The build configuration for building and Angular project with Bazel has changed as of 6.2.1. Angular is now built from source with Bazel. This is a temporary solution that is required with the current generation Angular compiler and in the future it should be possible to use the Angular npm distribution with Bazel once Ivy is released.
 
 ## Upgrading
 
@@ -132,7 +132,7 @@ You'll need to update your typescript version to a minimum of 2.9.1 and also add
 "typescript": "2.9.1",
 ```
 
-### Add @angular bazel targets as deps to your ng_module targets
+### Add @angular targets as deps to your ng_module targets
 
 With Angular built from source with Bazel, you'll need to add the Angular packages used in each of your ng_module targets as deps. For example, the `//src/hello-world:hello-world` ng_module target in angular-bazel-example depends on `@angular//packages/core` and `@angular//packages/forms`:
 
@@ -191,6 +191,7 @@ You can remove the `"//:angular_bundles"` and `"//:angular_test_bundles"` filegr
 
 As an example, the `//src/hello-world:test` target in angular-bazel-example now looks like this:
 
+```
 ts_web_test_suite(
     name = "test",
     srcs = ["//:node_modules/tslib/tslib.js"],
@@ -207,6 +208,7 @@ ts_web_test_suite(
         ":test_lib",
     ],
 )
+```
 
 ## Other issues
 
