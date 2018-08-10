@@ -2,7 +2,7 @@ Building Angular with Bazel was broken at version 6.0.5 due to a change in the `
 
 ## Building Angular from source
 
-The build configuration for building and Angular project with Bazel has changed as of 6.2.1. Angular is now built from source with Bazel. This is a temporary solution that is required with the current generation Angular compiler and in the future it should be possible to use the Angular npm distribution with Bazel once Ivy is released.
+The build configuration for building and Angular project with Bazel has changed as of 6.2.1. Angular is now built from source with Bazel. This is a temporary solution that is required with the current generation Angular compiler and in the future it should be possible to use the Angular npm distribution with Bazel once Ivy is released (https://github.com/angular/angular/issues/21706).
 
 ## Upgrading
 
