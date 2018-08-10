@@ -1,4 +1,4 @@
-Building Angular with Bazel was broken at version 6.0.5 due to a change in the `@angular/router` package (https://github.com/angular/angular/issues/24521). As of Angular 6.2.1, Angular can be built with Bazel again. This guide is to help user's update their Bazel build configuration to work with Angular 6.2.1.
+Building Angular with Bazel was broken at version 6.0.5 due to a change in the `@angular/router` package (https://github.com/angular/angular/issues/24521). As of Angular 6.2.1, Angular can be built with Bazel again. This guide is meant to help you update your Bazel build configuration to work with Angular 6.2.1.
 
 ## Building Angular from source
 
