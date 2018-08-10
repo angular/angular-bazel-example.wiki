@@ -41,7 +41,7 @@ You should also add `"@build_bazel_rules_typescript//:node_modules"` to the `src
 ```
 filegroup(
     name = "node_modules",
-    srcs = [ ... ] + ["@build_bazel_rules_typescript//:node_modules"],
+    srcs = glob([ ... ]) + ["@build_bazel_rules_typescript//:node_modules"],
     # "@build_bazel_rules_typescript//:node_modules" is incluced
     # in `//:node_modules` so that npm dependencies that are hoisted to
     # node_modules/@bazel/typescript/node_modules because of conflicting
