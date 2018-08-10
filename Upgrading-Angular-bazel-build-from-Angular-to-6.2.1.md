@@ -231,5 +231,5 @@ ts_web_test_suite(
 
 ## Other issues
 
-The above covers the key upgrading steps above. If you run into issues that this guide or https://github.com/alexeagle/angular-bazel-example/pull/160 doesn't cover, please file an issue to https://github.com/alexeagle/angular-bazel-example.
+The above covers the key upgrading steps above. If you run into issues that this guide or https://github.com/alexeagle/angular-bazel-example/pull/160 don't cover, please file an issue to https://github.com/alexeagle/angular-bazel-example.
 
