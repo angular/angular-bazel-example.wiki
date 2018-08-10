@@ -51,7 +51,7 @@ filegroup(
 
 This will ensure that if your project has conflicting npm dependencies with `@bazel/typescript` such as the `protobufjs` dependency, Bazel will be able to resolve the `@bazel/typescript` dependencies correctly.
 
-build_bazel_rules_typescript 0.16.0 now sets a default value for the `tsconfig` attribute of `ts_library` and `ng_module`. The default value is `//:tsconfig.json`. If your `tsconfig.json` file is in your root folder then you don't need to change anything except ensure that you add it to `export_files`  in your root `BUILD.bazel` file (e.g. `exports_files([tsconfig.json])`). If the `tsconfig.json` file is in another folder you can add an alias to your root `BUILD.bazel` file as is done in angular-bazel-example:
+build_bazel_rules_typescript 0.16.0 now sets a default value for the `tsconfig` attribute of `ts_library` and `ng_module`. The default value is `//:tsconfig.json`. If your `tsconfig.json` file is in your root folder then you don't need to change anything except ensure that you add it to `export_files`  in your root `BUILD.bazel` file (e.g. `exports_files(["tsconfig.json"])`). If the `tsconfig.json` file is in another folder you can add an alias to your root `BUILD.bazel` file as is done in angular-bazel-example:
 
 ```
 # ts_library and ng_module use the `//:tsconfig.json` target
