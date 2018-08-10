@@ -34,7 +34,7 @@ local_repository(
 )
 ```
 
-This lets Bazel know where to find the typescript rules from your node_modules.
+This lets Bazel know where to find the build_bazel_rules_typescript repository in your node_modules.
 
 You should also add `"@build_bazel_rules_typescript//:node_modules"` to the `srcs` array of the `//:node_modules` filegroup definition in your root `BUILD.bazel` file:
 
