@@ -51,7 +51,7 @@ filegroup(
 
 This will ensure that if your project has conflicting npm dependencies with `@bazel/typescript` such as the `protobufjs` dependency, Bazel will be able to resolve the `@bazel/typescript` dependencies correctly.
 
-build_bazel_rules_typescript 0.16.0 now sets a default value for the `tsconfig` attribute of ts_library and ng_module. The default value is `//:tsconfig.json`. If your tsconfig file is there then you don't need to change anything except ensure that you add it to `exports_files([tsconfig.json])` in your root `BUILD.bazel` file. If the tsconfig file is in another folder you can add an alias to your root `BUILD.bazel` file as is done in angular-bazel-example:
+build_bazel_rules_typescript 0.16.0 now sets a default value for the `tsconfig` attribute of `ts_library` and `ng_module`. The default value is `//:tsconfig.json`. If your `tsconfig.json` file is in your root folder then you don't need to change anything except ensure that you add it to `export_files`  in your root `BUILD.bazel` file (e.g. `exports_files([tsconfig.json])`). If the `tsconfig.json` file is in another folder you can add an alias to your root `BUILD.bazel` file as is done in angular-bazel-example:
 
 ```
 # ts_library and ng_module use the `//:tsconfig.json` target
@@ -84,7 +84,7 @@ http_archive(
 
 ### Fetch Angular in your WORKSPACE file
 
-Angular is pulled down as an external Bazel repository named `@angular` in your WORKSPACE file:
+Angular is now pulled down as an external Bazel repository named `@angular` in your WORKSPACE file so that it can be built from source:
 
 ```
 http_archive(
@@ -107,9 +107,9 @@ ng_setup_workspace()
 
 ### Remove @angular from your package.json
 
-Remove all `@angular/*` packages from your package.json. The exception to this is if you need `ngc` to run an npm `postinstall` step to create generated files such as `node_modules/@ngrx/store/store.ngsummary.json` for 3rd party libraries.
+Remove all `@angular/*` packages from your `package.json`. The exception to this is if you need `ngc` to run an npm `postinstall` step to create generated files such as `node_modules/@ngrx/store/store.ngsummary.json` for 3rd party libraries.
 
-If your npm `postinstall` step was only being run on `node_modules/@angular/**/*` then you can remove that step as it is no longer necessary. If you need to run `postinstall` on 3rd party libraries such as `@ngrx` as is done in `angular-bazel-example`, then you'll still need to keep the following three `@angular` packages as `devDependencies` in your package.json:
+If your npm `postinstall` step was only being run on `node_modules/@angular/**/*` then you can remove that step as it is no longer necessary. If you need to run `postinstall` on 3rd party libraries such as `@ngrx` as is done in `angular-bazel-example`, then you'll still need to keep the following three `@angular` packages as `devDependencies` in your `package.json`:
 
 ```
 "@angular/compiler": "6.1.2",
@@ -117,13 +117,13 @@ If your npm `postinstall` step was only being run on `node_modules/@angular/**/*
 "@angular/core": "6.1.2",
 ```
 
-and run `ngc` on 3rd party libraries in your npm `postinstall` step. See `angular-bazel-example` for how this is done for `@ngrx`.
+and run `ngc` on 3rd party libraries in your npm `postinstall` step. See `postinstall.tsconfig.json` in `angular-bazel-example` for how this is done for `@ngrx`.
 
-### Add tslib to your package.json and your main entry point
+### Add tslib to package.json and to the main entry point
 
-You'll need to add `"tslib": "1.9.3"` as a dependency to your project. Previously, tslib was automatically included in the angular npm distribution. When building Angular from source we need to include it manually.
+You'll need to add `"tslib": "1.9.3"` as a dependency to your project. Previously, `tslib` was automatically included in the angular npm distribution bundles. When building Angular from source we need to include it manually.
 
-For the time being, you'll also need to explicitly import tslib at the main entry point of your application. In angular-bazel-example, this is done in `main.ts`:
+For the time being, you'll also need to explicitly import `tslib` at the main entry point of your application. In angular-bazel-example, this is done in `main.ts`:
 
 ```javascript
 // `tslib` must be imported explicitly into the application
@@ -147,9 +147,9 @@ You'll need to update your typescript version to a minimum of 2.9.1 and also add
 "typescript": "2.9.1",
 ```
 
-### Add @angular targets as deps to your ng_module targets
+### Add @angular targets to the deps of ng_module targets
 
-With Angular built from source with Bazel, you'll need to add the Angular packages used in each of your ng_module targets as deps. For example, the `//src/hello-world:hello-world` ng_module target in angular-bazel-example depends on `@angular//packages/core` and `@angular//packages/forms`:
+With Angular built from source with Bazel, you'll need to add the Angular packages used in each of your ng_module targets to their `deps`. For example, the `//src/hello-world:hello-world` ng_module target in angular-bazel-example depends on `@angular//packages/core` and `@angular//packages/forms`:
 
 ```
 ng_module(
@@ -173,7 +173,9 @@ ng_module(
 
 ### Update your ts_devserver target
 
-You can remove the `"//:angular_bundles"` filegroup from your ts_devserver rule since Angular is now built from source. You'll need to add `tslib` to your ts_devserver (if you are using it) by adding `"angular_bazel_example/node_modules/tslib"` to `additional_root_paths` and `"//:node_modules/tslib/tslib.js"` to `static_files`.
+If you're not using the ts_devserver rule you can ignore this step.
+
+Remove the `"//:angular_bundles"` filegroup from your `ts_devserver` rule since Angular is now built from source. You'll need to add `tslib` to your ts_devserver by adding `"angular_bazel_example/node_modules/tslib"` to `additional_root_paths` and `"//:node_modules/tslib/tslib.js"` to `static_files`.
 
 As an example, the `//src:devserver` target in angular-bazel-example now looks like this:
 
@@ -202,7 +204,9 @@ ts_devserver(
 
 ## Update your ts_web_test_suite targets
 
-You can remove the `"//:angular_bundles"` and `"//:angular_test_bundles"` filegroups from your ts_web_test_suite rules (if you are using them). You'll need to add `"//:node_modules/tslib/tslib.js"` to `srcs` and `"//:node_modules/reflect-metadata/Reflect.js"` to `bootstrap`.
+If you're not using the ts_web_test_suite rule you can ignore this step.
+
+Remove the `"//:angular_bundles"` and `"//:angular_test_bundles"` filegroups from your ts_web_test_suite rules. You'll need to add `"//:node_modules/tslib/tslib.js"` to `srcs` and `"//:node_modules/reflect-metadata/Reflect.js"` to `bootstrap`.
 
 As an example, the `//src/hello-world:test` target in angular-bazel-example now looks like this:
 
