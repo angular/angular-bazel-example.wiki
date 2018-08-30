@@ -71,6 +71,7 @@ If you don't plan to use Angular CLI anymore, you can delete some files that are
 
 - `e2e/protractor-conf.js`
 - `src/karma.conf.js`
+- `src/test.ts`
 
 # Using Bazel
 
