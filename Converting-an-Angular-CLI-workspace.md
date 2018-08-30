@@ -83,6 +83,10 @@ Now you should be able to run these commands:
 
 Many commands are unchanged, such as `ng lint`, `ng generate`, etc.
 
+To see the outputs, we recommend running:
+`ln -s $(bazel info bazel-bin) dist`
+so that you get a `dist` folder matching the output from `ng` commands.
+
 # TODO
 
 - Turn this into a schematic that works with `ng add`
