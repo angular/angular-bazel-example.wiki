@@ -80,7 +80,7 @@ Now you should be able to run these commands:
 - Development server, watching sources `ibazel run src:devserver`  (instead of `ng serve`)
 - Run unit tests: `bazel test //src/...`  (instead of `ng test`)
 - Build the production bundle: `bazel build src:bundle`  (instead of `ng build --prod` - note that under Bazel we never do JIT so all bundles are for production)
-- Run protractor tests: `bazel test e2e` (instead of `ng e2e`)
+- Run protractor tests: `bazel test e2e:all` (instead of `ng e2e`)
 
 Many commands are unchanged, such as `ng lint`, `ng generate`, etc.
 
