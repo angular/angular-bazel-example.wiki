@@ -27,7 +27,7 @@ Copy these files to your workspace folder (next to `angular-cli.json`) from http
 
 ## Install npm dependencies
 
-`yarn add -D typescript@2.9 @angular/bazel @bazel/typescript @bazel/ibazel`
+`yarn add -D typescript@3.1 @angular/bazel @bazel/typescript @bazel/ibazel`
 
 ## Switch to AOT bootstrap
 
