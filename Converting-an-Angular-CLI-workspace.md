@@ -27,7 +27,7 @@ Copy these files to your workspace folder (next to `angular-cli.json`) from http
 
 ## Install npm dependencies
 
-`yarn add -D typescript@3.1 @angular/bazel @bazel/typescript @bazel/ibazel`
+`yarn add -D typescript@3.1 @bazel/typescript @bazel/ibazel`
 
 ## Switch to AOT bootstrap
 
@@ -75,7 +75,7 @@ If you don't plan to use Angular CLI anymore, you can delete some files that are
 
 # Using Bazel
 
-Now you should be able to run these commands:
+https://github.com/alexeagle/angular-bazel-example/tree/cli is a demo of how you'll be able to use the `ng` command soon. In the meantime you should be able to run these commands:
 
 - Development server, watching sources `ibazel run src:devserver`  (instead of `ng serve`)
 - Run unit tests: `bazel test //src/...`  (instead of `ng test`)
