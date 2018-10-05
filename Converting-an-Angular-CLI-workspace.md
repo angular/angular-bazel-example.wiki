@@ -16,7 +16,7 @@ Known issue on Mac: "Too many open files" error, will be fixed in next release.
 
 ## Copy files
 
-Copy these files to your workspace folder (next to `angular-cli.json`) from https://github.com/alexeagle/angular-bazel-example/tree/master
+Copy these files to your workspace folder (next to `angular-cli.json`) from https://github.com/alexeagle/canonical-angularcli-app/tree/master
 
 - `.bazelrc`
 - `WORKSPACE`
