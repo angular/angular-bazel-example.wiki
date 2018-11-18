@@ -1,4 +1,4 @@
-The Angular rules run the Angular compiler (`ngc`) on individual packages. 
+The Angular rules run the Angular compiler (`ngc`) on individual packages, produce Angular libraries for distribution on npm, and more.
 
 _Source location:_ Angular [bazel package].
 
@@ -8,10 +8,14 @@ _Issues:_ https://github.com/angular/angular/issues where we'll add a `comp: baz
 
 # Setup
 
-Angular libraries are distributed on npm, including the Bazel rules. First install the npm dependency, eg.
+Angular libraries are distributed on npm, including the Bazel rules. First install the npm dependency using one of the equivalent commands below:
 
 ```sh
-$ bazel run @yarn//:yarn -- add -dev @angular/bazel
+$ yarn add -dev @angular/bazel
+# OR
+$ npm install --save-dev @angular/bazel
+# OR
+$ bazel run @nodejs//:bin/yarn -- add -dev @angular/bazel # On windows, it's @nodejs//:bin/yarn.cmd
 ```
 
 We also need to tell Bazel how to find the Angular rules in the `WORKSPACE`. In addition, we want Bazel to be able to find RxJS source files to compile them, so we add both:
