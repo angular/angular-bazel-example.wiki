@@ -1,28 +1,6 @@
-TypeScript is a popular typed language that is a superset of the JavaScript you already know, and compiles down to plain JavaScript.
+We recommend you point Bazel at the same `tsconfig.json` file used by the editor. This ensures the same options (eg. `--strictNullChecks`) are applied by Bazel as those shown while you code. The settings can be overridden in each library with the `tsconfig` attribute.
 
-_Source location:_ [rules_typescript]
-
-_Issues:_ https://github.com/bazelbuild/rules_typescript/issues
-
-# Setup
-
-To set up the TypeScript rules, add them to your `WORKSPACE` file:
-
-```python
-git_repository(
-    name = "build_bazel_rules_typescript",
-    remote = "https://github.com/bazelbuild/rules_typescript.git",
-    tag = "0.7.1",
-)
-
-load("@build_bazel_rules_typescript//:setup.bzl", "ts_setup_workspace")
-
-ts_setup_workspace(default_tsconfig = "//:tsconfig.json")
-```
-
-An important thing to note here is that we pick the same `tsconfig.json` file used by the editor as the default for our TypeScript compilations. This ensures the same options (eg. `--strictNullChecks`) are applied by Bazel as those shown while you code. The settings can be overridden in each library with the `tsconfig` attribute.
-
-Finally, be sure you added the `--strategy` settings from the [Getting Started](Getting-Started) to your `bazel.rc` file to make the TypeScript compiler run faster.
+Be sure you added the `--strategy` settings from the [Getting Started](Getting-Started) to your `bazel.rc` file to make the TypeScript compiler run faster.
 
 # Usage
 
