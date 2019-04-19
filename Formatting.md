@@ -24,6 +24,4 @@ My project, Angular "ABC" (http://g.co/ng/abc) is all about scalability, so we w
 
 To be incremental, the formatter must work together with the version control system, finding the lines changed by the commit and then formatting only regions of the file. 
 
-There are a couple options. The Angular team does uses clang-format, a formatter that understands many languages (and was originally written for C++). Prettier is a more widely-adopted formatter, but it doesn't support the workflow we recommend, see https://github.com/prettier/prettier/issues/3555
-
-Follow the instructions at https://github.com/angular/clang-format#checking-formatting to set up automated formatting for modified code regions. This installs a git pre-commit hook for all developers in your repository.
+I recommend checking out https://github.com/nrwl/precise-commits
